@@ -60,6 +60,7 @@ Editing
 
 Two ways to work
 A. Offline (no gear): paste a frame's RA/Dec + time from a log into RA/Dec -> Alt/Az and Convert -> crosshair. Time - increases and Time + decreases the clearance margin along the target's path; add points where it clears.
+Time: paste ExposureStartUTC (ends in Z, read as UTC - preferred) or ExposureStart (read as this PC's local time); the status line shows which.
 B. Connected: at dawn, dusk or under cloud, adjust the camera for daylight and refocus. Slew to a point, Capture, and judge sky vs. obstruction; nudge with Alt or Time, re-slew, add the point when clear; move in Az and repeat to build the line.
 
 Crosshair nudges: Time - / + traces the sky track (declination fixed). Az - / + moves in azimuth. Alt - / + moves up/down (editing only).
@@ -82,5 +83,5 @@ Notes: a scratchpad saved with your profile.")]
 
 // The single place to change the plugin version (see the rules at the top of this file).
 internal static class PluginVersion {
-    public const string Value = "0.2.2.0";
+    public const string Value = "0.2.3.0";
 }

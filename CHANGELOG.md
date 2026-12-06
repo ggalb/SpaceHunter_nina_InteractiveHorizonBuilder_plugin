@@ -8,6 +8,14 @@ All notable changes to Interactive Horizon Builder. Versions follow
 - **Patch** - bug fixes
 - **Build** - re-release of the same code (e.g. packaging/manifest fix)
 
+## 0.2.3.0 - 2026-12-06
+
+- RA/Dec -> Alt/Az time field: N.I.N.A.'s image metadata has two times -
+  `ExposureStart` (local) and `ExposureStartUTC` (UTC, ends in `Z`). Both are
+  now explicitly supported: a `Z` or `+hh:mm` suffix means UTC/offset, no
+  suffix means this PC's local time. The status line shows how the time was
+  read; the tooltip recommends `ExposureStartUTC`.
+
 ## 0.2.2.0 - 2026-10-20
 
 - New **Stellarium...** button: exports the horizon as a Stellarium landscape

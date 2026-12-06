@@ -175,7 +175,7 @@
                                 <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,4" Text="Dec" />
                                 <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,4" Text="{Binding DecInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="Decimal or D M S" />
                                 <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,6,0" Text="Time" />
-                                <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding TimeInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="Local date/time; blank = now" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding TimeInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="Paste either time from N.I.N.A.'s image metadata. ExposureStartUTC (ends in Z) is read as UTC and is preferred (has seconds, right even if this PC is in another time zone). ExposureStart (no Z) is read as this PC's local time. Blank = now. The status line shows how the time was read." />
                             </Grid>
                             <Button Margin="0,6,0,0" HorizontalAlignment="Left" Padding="12,2" Command="{Binding ConvertRaDecCommand}" Content="Convert → crosshair" />
                             <TextBlock Margin="0,6,0,0" Foreground="Gray" TextWrapping="Wrap" Text="{Binding ConverterStatus}" />

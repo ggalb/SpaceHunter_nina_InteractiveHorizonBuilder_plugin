@@ -858,17 +858,32 @@ namespace InteractiveHorizonBuilder {
         private void ConvertRaDec() {
             if (!TryParseAngle(RaInput, RaInHours, out double raDeg)) { ConverterStatus = "Could not parse RA"; return; }
             if (!TryParseAngle(DecInput, false, out double decDeg)) { ConverterStatus = "Could not parse Dec"; return; }
-            DateTime when;
-            if (string.IsNullOrWhiteSpace(TimeInput)) when = DateTime.Now;
-            else if (!DateTime.TryParse(TimeInput, CultureInfo.CurrentCulture, DateTimeStyles.None, out when)) {
+            // The timestamp says itself whether it is UTC: N.I.N.A.'s ExposureStartUTC is ISO 8601
+            // with a trailing "Z" (e.g. 2026-11-11T10:58:18.7250406Z); ExposureStart has no suffix and
+            // is the capture PC's local time. RoundtripKind keeps that distinction:
+            //   "Z"          -> Kind=Utc
+            //   "+hh:mm"     -> Kind=Local (already converted from the stated offset)
+            //   no suffix    -> Kind=Unspecified -> read as this PC's local time
+            DateTime utc;
+            string readAs;
+            if (string.IsNullOrWhiteSpace(TimeInput)) {
+                utc = DateTime.UtcNow;
+                readAs = "time = now";
+            } else if (!DateTime.TryParse(TimeInput.Trim(), CultureInfo.CurrentCulture, DateTimeStyles.RoundtripKind, out var when)) {
                 ConverterStatus = "Could not parse date/time"; return;
+            } else if (when.Kind == DateTimeKind.Unspecified) {
+                utc = DateTime.SpecifyKind(when, DateTimeKind.Local).ToUniversalTime();
+                readAs = $"read as local time ({TimeZoneInfo.Local.StandardName}) = {utc:yyyy-MM-dd HH:mm:ss} UTC";
+            } else {
+                utc = when.ToUniversalTime();
+                readAs = $"read as UTC {utc:yyyy-MM-dd HH:mm:ss} = {utc.ToLocalTime():HH:mm:ss} local";
             }
             var s = profileService.ActiveProfile.AstrometrySettings;
-            var (az, alt) = EqToHoriz(raDeg, decDeg, s.Latitude, s.Longitude, when.ToUniversalTime());
+            var (az, alt) = EqToHoriz(raDeg, decDeg, s.Latitude, s.Longitude, utc);
             TargetAzimuth = az;
             TargetAltitude = alt;
             SelectedIndex = -1;
-            ConverterStatus = $"Crosshair -> Az {az:F1}° / Alt {alt:F1}°  (Time ± to trace the track)";
+            ConverterStatus = $"Crosshair -> Az {az:F1}° / Alt {alt:F1}°  ({readAs}; Time ± to trace the track)";
         }
 
         // ---- Sun position + safety rings ---------------------------------------

@@ -113,6 +113,13 @@ night colours.
 decreases the clearance margin along the target's path; add points where it
 clears.
 
+*Time:* paste either time from N.I.N.A.'s image metadata. `ExposureStartUTC`
+(ends in `Z`, e.g. `2026-11-11T10:58:18.72Z`) is read as UTC - preferred: it has
+seconds and stays right when this PC is in a different time zone from the
+capture PC. `ExposureStart` (no `Z`, e.g. `2026-11-11 02:58`) is read as this
+PC's local time. A `+hh:mm` offset is honoured too. The status line under
+**Convert** shows how the time was read.
+
 **B. Connected:** at dawn, dusk or under cloud, adjust the camera for daylight
 and refocus. Slew to a point, Capture, and judge sky vs. obstruction; nudge
 with Alt or Time, re-slew, add the point when clear; move in Az and repeat to
